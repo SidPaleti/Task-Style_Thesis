@@ -70,7 +70,7 @@ if len(meta_df) != X.shape[0]:
 
 # CRITICAL: Enable fit_inverse_transform for pre-image reconstruction
 kpca = KernelPCA(
-    n_components=10,
+    n_components=15,
     kernel="rbf",
     gamma=0.1,
     fit_inverse_transform=True,  # CRITICAL: This enables inverse_transform()
