@@ -2,6 +2,7 @@ import numpy as np
 from pathlib import Path
 import pandas as pd
 from sklearn.decomposition import KernelPCA
+from sklearn.metrics import pairwise_distances
 
 WEIGHTS_ROOT = Path("ProMP/Weights")
 
@@ -68,11 +69,19 @@ print("Metadata shape:", meta_df.shape)
 if len(meta_df) != X.shape[0]:
     raise ValueError(f"Metadata rows {len(meta_df)} do not match X rows {X.shape[0]}")
 
+# RBF width via the median heuristic: gamma = 1 / median(squared pairwise distance).
+# A fixed gamma=0.1 is far too large for these 40-D weight vectors (median squared
+# distance ~150), which drives the kernel matrix toward the identity and makes the
+# components noise-like and impossible to invert.
+sq_dists = pairwise_distances(X, squared=True)
+gamma = 1.0 / np.median(sq_dists[np.triu_indices_from(sq_dists, k=1)])
+print(f"RBF gamma (median heuristic): {gamma:.5f}")
+
 # CRITICAL: Enable fit_inverse_transform for pre-image reconstruction
 kpca = KernelPCA(
     n_components=15,
     kernel="rbf",
-    gamma=0.1,
+    gamma=gamma,
     fit_inverse_transform=True,  # CRITICAL: This enables inverse_transform()
     n_jobs=-1  # Use all CPU cores for speed
 )

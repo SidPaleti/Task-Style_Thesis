@@ -175,9 +175,14 @@ def main():
     parser.add_argument("--style_pcs", nargs="+", required=True,
                         help="PCs labeled user-dominated by ANOVA, e.g. PC6")
     parser.add_argument("--ridge_alpha", type=float, default=1.0)
+    parser.add_argument("--style_gain", type=float, default=1.0,
+                        help="Scale on the style offset in weight space (1.0 = as estimated).")
     parser.add_argument("--n_steps", type=int, default=100)
     parser.add_argument("--n_traj_samples", type=int, default=5)
-    parser.add_argument("--fusion_mode", choices=["gaussian", "interp"], default="gaussian")
+    parser.add_argument("--fusion_mode", choices=["shift", "gaussian", "interp"], default="shift",
+                        help="shift: mu_task + style offset (default). gaussian: product of task and "
+                             "style Gaussians (style covariance is near-degenerate, so this tends to "
+                             "wash out the offset). interp: blend task and style means.")
     parser.add_argument("--interp_alpha", type=float, default=0.2,
                         help="Used only if fusion_mode=interp")
     parser.add_argument("--out_dir", type=Path, default=Path("reconstruction_out"))
@@ -250,13 +255,22 @@ def main():
         target_class_id=target_class_id,
     )
 
-    # Build style-injected latent samples
+    # Style = the user's deviation from the population mean on the style PCs only.
+    # Applied to the class baseline latent, then mapped to a weight-space *shift*
+    # relative to the baseline, so the task shape (mu_task) is preserved and only the
+    # style offset is added. (Decoding absolute weights from a lossy inverse model
+    # would replace the task shape with a blurred global average.)
     Z_user = user_df[pc_cols].to_numpy()
-    Z_style_injected = np.repeat(Z_ref, Z_user.shape[0], axis=0)
-    Z_style_injected[:, style_idx] = Z_user[:, style_idx]
+    Z_pop_mean = df[pc_cols].to_numpy().mean(axis=0)
 
-    # Decode latent style samples into weight-space samples
-    W_style_samples = inv_model.predict(Z_style_injected)
+    Z_style_injected = np.repeat(Z_ref, Z_user.shape[0], axis=0)
+    Z_style_injected[:, style_idx] += Z_user[:, style_idx] - Z_pop_mean[style_idx]
+
+    # Decode latent style samples into weight-space offsets
+    W_ref = inv_model.predict(Z_ref)
+    W_style_offsets = inv_model.predict(Z_style_injected) - W_ref
+
+    W_style_samples = task_model["mu_w"][None, :] + args.style_gain * W_style_offsets
 
     # Style Gaussian in weight space
     mu_style = np.mean(W_style_samples, axis=0)
@@ -271,7 +285,10 @@ def main():
     Sigma_task = task_model["sigma_w"]
 
     # Fusion
-    if args.fusion_mode == "gaussian":
+    if args.fusion_mode == "shift":
+        mu_personalized = mu_style
+        Sigma_personalized = Sigma_task.copy()
+    elif args.fusion_mode == "gaussian":
         mu_personalized, Sigma_personalized = gaussian_fuse(
             mu_task, Sigma_task, mu_style, Sigma_style
         )
