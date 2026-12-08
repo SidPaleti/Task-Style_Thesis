@@ -1,0 +1,182 @@
+================================================================================================
+personalization_same_family.csv   rows=110  users=4
+================================================================================================
+Held-out decoder MSE / mean-baseline MSE = 0.309 (1.0 = no better than the training mean)
+Style PCs chosen per fold: {'PC5': 108, 'PC6': 106, 'PC2': 16, 'PC8': 3}
+
+################################## family = digit  (rows=40) ##################################
+
+=== L2: Personalized vs Generic   [digit]   (lower is better) ===
+GATE (Junru): Method p=0.9516, Task p=9.097e-16, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.45%  (95% CI -1.67% to +0.78%)   t=-1.173  p=0.3255
+   per user: user1=-1.59%, user2=-0.11%, user3=-0.14%, user4=+0.04%   | users improving: 3/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/10 tasks significant (0 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=40: mean change -0.45%, improved in 57% of rows, paired t p=0.08839, Wilcoxon p=0.1787
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.45%, p=0.2409
+
+=== RMSE: Personalized vs Generic   [digit]   (lower is better) ===
+GATE (Junru): Method p=0.9274, Task p=6.175e-14, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.47%  (95% CI -1.71% to +0.79%)   t=-1.191  p=0.3193
+   per user: user1=-1.63%, user2=-0.12%, user3=-0.15%, user4=+0.04%   | users improving: 3/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/10 tasks significant (1 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=40: mean change -0.47%, improved in 57% of rows, paired t p=0.08478, Wilcoxon p=0.1831
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.47%, p=0.2337
+
+=== IoU: Personalized vs Generic   [digit]   (higher is better) ===
+GATE (Junru): Method p=0.8233, Task p=1.951e-10, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +0.74%  (95% CI -2.20% to +3.78%)   t=0.796  p=0.4844
+   per user: user1=+3.59%, user2=-0.40%, user3=+0.02%, user4=-0.18%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/10 tasks significant (1 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=40: mean change +0.74%, improved in 45% of rows, paired t p=0.2155, Wilcoxon p=0.9312
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +0.74%, p=0.4262
+
+--- Placebo: is the gain user-specific? (own style vs other users' style) ---
+
+=== L2: Personalized vs Other   [digit]   (lower is better) ===
+GATE (Junru): Method p=0.822, Task p=9.609e-16, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -1.43%  (95% CI -2.76% to -0.09%)   t=-3.389  p=0.04281
+   per user: user1=-2.55%, user2=-0.74%, user3=-1.59%, user4=-0.84%   | users improving: 4/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 1/10 tasks significant (2 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=40: mean change -1.43%, improved in 75% of rows, paired t p=0.0003967, Wilcoxon p=2.271e-05
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -1.43%, p=0.001775
+
+=== IoU: Personalized vs Other   [digit]   (higher is better) ===
+GATE (Junru): Method p=0.7017, Task p=1.747e-10, Method x Task p=0.9998  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +1.05%  (95% CI -4.60% to +7.03%)   t=0.577  p=0.6043
+   per user: user1=+6.59%, user2=-0.69%, user3=+0.03%, user4=-1.53%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 1/10 tasks significant (4 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=40: mean change +1.05%, improved in 52% of rows, paired t p=0.3225, Wilcoxon p=0.6463
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +1.05%, p=0.5639
+
+################################## family = letter  (rows=70) ##################################
+
+=== L2: Personalized vs Generic   [letter]   (lower is better) ===
+GATE (Junru): Method p=0.8626, Task p=5.431e-21, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.81%  (95% CI -2.96% to +1.39%)   t=-1.180  p=0.3231
+   per user: user1=-1.86%, user2=+0.26%, user3=-2.10%, user4=+0.49%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/18 tasks significant (0 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=70: mean change -0.84%, improved in 61% of rows, paired t p=0.01106, Wilcoxon p=0.0414
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.82%, p=0.2344
+
+=== RMSE: Personalized vs Generic   [letter]   (lower is better) ===
+GATE (Junru): Method p=0.7827, Task p=1.136e-19, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.83%  (95% CI -3.02% to +1.41%)   t=-1.188  p=0.3203
+   per user: user1=-1.82%, user2=+0.24%, user3=-2.21%, user4=+0.50%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/18 tasks significant (0 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=70: mean change -0.86%, improved in 61% of rows, paired t p=0.01355, Wilcoxon p=0.03488
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.84%, p=0.231
+
+=== IoU: Personalized vs Generic   [letter]   (higher is better) ===
+GATE (Junru): Method p=0.6872, Task p=4.919e-14, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +1.58%  (95% CI -2.77% to +6.11%)   t=1.138  p=0.3377
+   per user: user1=+3.10%, user2=-0.60%, user3=+4.80%, user4=-0.88%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 1/18 tasks significant (1 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=70: mean change +1.64%, improved in 53% of rows, paired t p=0.1686, Wilcoxon p=0.3212
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +1.62%, p=0.2416
+
+--- Placebo: is the gain user-specific? (own style vs other users' style) ---
+
+=== L2: Personalized vs Other   [letter]   (lower is better) ===
+GATE (Junru): Method p=0.7013, Task p=5.488e-21, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -1.79%  (95% CI -4.77% to +1.27%)   t=-1.872  p=0.158
+   per user: user1=-3.44%, user2=-0.15%, user3=-3.41%, user4=-0.12%   | users improving: 4/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/18 tasks significant (0 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=70: mean change -1.84%, improved in 76% of rows, paired t p=3.338e-05, Wilcoxon p=7.89e-06
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -1.80%, p=0.0602
+
+=== IoU: Personalized vs Other   [letter]   (higher is better) ===
+GATE (Junru): Method p=0.5315, Task p=2.865e-14, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +2.03%  (95% CI -3.23% to +7.58%)   t=1.210  p=0.3129
+   per user: user1=+3.28%, user2=+0.10%, user3=+6.28%, user4=-1.36%   | users improving: 3/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/18 tasks significant (1 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=70: mean change +2.11%, improved in 63% of rows, paired t p=0.1436, Wilcoxon p=0.0971
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +2.09%, p=0.215
+
+################################## family = all  (rows=110) ##################################
+
+=== L2: Personalized vs Generic   [all]   (lower is better) ===
+GATE (Junru): Method p=0.8601, Task p=8.966e-34, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.68%  (95% CI -2.35% to +1.01%)   t=-1.291  p=0.2872
+   per user: user1=-1.76%, user2=+0.12%, user3=-1.40%, user4=+0.32%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/28 tasks significant (0 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=110: mean change -0.70%, improved in 60% of rows, paired t p=0.002447, Wilcoxon p=0.01429
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.69%, p=0.2794
+
+=== RMSE: Personalized vs Generic   [all]   (lower is better) ===
+GATE (Junru): Method p=0.7804, Task p=3.086e-33, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -0.70%  (95% CI -2.39% to +1.01%)   t=-1.313  p=0.2805
+   per user: user1=-1.75%, user2=+0.11%, user3=-1.48%, user4=+0.33%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/28 tasks significant (1 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=110: mean change -0.72%, improved in 60% of rows, paired t p=0.003004, Wilcoxon p=0.01178
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -0.71%, p=0.2749
+
+=== IoU: Personalized vs Generic   [all]   (higher is better) ===
+GATE (Junru): Method p=0.6594, Task p=6.143e-21, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +1.28%  (95% CI -2.10% to +4.78%)   t=1.192  p=0.319
+   per user: user1=+3.27%, user2=-0.53%, user3=+3.07%, user4=-0.62%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/28 tasks significant (2 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=110: mean change +1.31%, improved in 50% of rows, paired t p=0.09432, Wilcoxon p=0.375
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +1.30%, p=0.227
+
+--- Placebo: is the gain user-specific? (own style vs other users' style) ---
+
+=== L2: Personalized vs Other   [all]   (lower is better) ===
+GATE (Junru): Method p=0.6647, Task p=9.706e-34, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = -1.67%  (95% CI -4.01% to +0.73%)   t=-2.224  p=0.1126
+   per user: user1=-3.12%, user2=-0.37%, user3=-2.76%, user4=-0.39%   | users improving: 4/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/28 tasks significant (2 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=110: mean change -1.69%, improved in 75% of rows, paired t p=9.323e-08, Wilcoxon p=3.371e-09
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): -1.67%, p=0.02589
+
+=== IoU: Personalized vs Other   [all]   (higher is better) ===
+GATE (Junru): Method p=0.4822, Task p=2.848e-21, Method x Task p=1  -> DESCRIPTIVE ONLY (gate NOT met)
+   Gate blocks the pairwise tests: Method main effect not significant. (Gate has no User x Task term -> low power.)
+PRIMARY user-level paired t on log-ratio (n=4 users, df=3) [DESCRIPTIVE ONLY (gate NOT met)]
+   mean change = +1.68%  (95% CI -2.92% to +6.49%)   t=1.143  p=0.3359
+   per user: user1=+4.45%, user2=-0.20%, user3=+4.00%, user4=-1.42%   | users improving: 2/4
+   (min possible two-sided sign/Wilcoxon p with n=4 is 0.125)
+Per-task t across users, BH-FDR [DESCRIPTIVE ONLY (gate NOT met)]: 0/28 tasks significant (5 uncorrected; n<=4 users per task)
+[EXPLORATORY - rows share users, do not quote] rows n=110: mean change +1.72%, improved in 59% of rows, paired t p=0.08187, Wilcoxon p=0.1044
+[EXPLORATORY - Wald z, 4 groups, anti-conservative] mixed model lr ~ 1 + (1|user): +1.70%, p=0.2474

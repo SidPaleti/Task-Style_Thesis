@@ -1,0 +1,12 @@
+  20/128 folds
+  40/128 folds
+  60/128 folds
+  80/128 folds
+  100/128 folds
+  120/128 folds
+Null check | style_source=other_family | permutations=1000 | rows=110
+Consistency with personalization_other_family.csv (110 matched rows): max |dL2 generic| = 5.68e-14, max |dL2 personalized| = 5.68e-14  (OK)
+
+[all] rows=110: observed -0.527% | null mean +0.102% (sd 0.079, 95% -0.055% to +0.261%) | observed is -7.94 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010
+[digit] rows=40: observed -0.487% | null mean -0.025% (sd 0.088, 95% -0.193% to +0.149%) | observed is -5.26 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010
+[letter] rows=70: observed -0.544% | null mean +0.173% (sd 0.112, 95% -0.057% to +0.402%) | observed is -6.43 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010

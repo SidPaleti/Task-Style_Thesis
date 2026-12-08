@@ -1,0 +1,33 @@
+      Source Family Metric              Comparison  n_users  pct_change  ci_lo_pct  ci_hi_pct  user_p  users_improving  gate_p_method  gate_passed
+other_family  digit     L2 Personalized vs Generic        4     -0.4873    -1.2618     0.2934  0.1408                4         0.9256        False
+other_family  digit   RMSE Personalized vs Generic        4     -0.4799    -1.2340     0.2799  0.1376                4         0.9037        False
+other_family  digit    IoU Personalized vs Generic        4      0.1924    -1.2250     1.6301  0.6967                2         0.9171        False
+other_family  digit     L2   Personalized vs Other        4     -1.5370    -2.5764    -0.4866  0.0188                4         0.7751        False
+other_family  digit    IoU   Personalized vs Other        4      0.2772    -1.8532     2.4538  0.7092                2         0.8220        False
+other_family letter     L2 Personalized vs Generic        4     -0.5438    -2.5394     1.4927  0.4549                2         0.9099        False
+other_family letter   RMSE Personalized vs Generic        4     -0.5444    -2.5173     1.4684  0.4497                2         0.8594        False
+other_family letter    IoU Personalized vs Generic        4      1.1471    -1.0917     3.4366  0.2033                3         0.8118        False
+other_family letter     L2   Personalized vs Other        4     -1.3667    -3.9790     1.3168  0.2013                3         0.7828        False
+other_family letter    IoU   Personalized vs Other        4      1.5754    -1.6217     4.8764  0.2177                3         0.6810        False
+other_family    all     L2 Personalized vs Generic        4     -0.5268    -2.0789     1.0498  0.3634                2         0.8877        False
+other_family    all   RMSE Personalized vs Generic        4     -0.5246    -2.0525     1.0272  0.3587                2         0.8312        False
+other_family    all    IoU Personalized vs Generic        4      0.8033    -1.0514     2.6927  0.2639                3         0.8035        False
+other_family    all     L2   Personalized vs Other        4     -1.4346    -3.4584     0.6315  0.1134                4         0.7099        False
+other_family    all    IoU   Personalized vs Other        4      1.1093    -1.3750     3.6563  0.2530                2         0.6498        False
+ same_family  digit     L2 Personalized vs Generic        4     -0.4515    -1.6665     0.7785  0.3255                3         0.9516        False
+ same_family  digit   RMSE Personalized vs Generic        4     -0.4690    -1.7114     0.7891  0.3193                3         0.9274        False
+ same_family  digit    IoU Personalized vs Generic        4      0.7439    -2.1990     3.7754  0.4844                2         0.8233        False
+ same_family  digit     L2   Personalized vs Other        4     -1.4311    -2.7564    -0.0877  0.0428                4         0.8220        False
+ same_family  digit    IoU   Personalized vs Other        4      1.0489    -4.6011     7.0335  0.6043                2         0.7017        False
+ same_family letter     L2 Personalized vs Generic        4     -0.8097    -2.9610     1.3893  0.3231                2         0.8626        False
+ same_family letter   RMSE Personalized vs Generic        4     -0.8291    -3.0166     1.4077  0.3203                2         0.7827        False
+ same_family letter    IoU Personalized vs Generic        4      1.5756    -2.7689     6.1142  0.3377                2         0.6872        False
+ same_family letter     L2   Personalized vs Other        4     -1.7934    -4.7688     1.2750  0.1580                4         0.7013        False
+ same_family letter    IoU   Personalized vs Other        4      2.0326    -3.2263     7.5773  0.3129                3         0.5315        False
+ same_family    all     L2 Personalized vs Generic        4     -0.6846    -2.3524     1.0117  0.2872                2         0.8601        False
+ same_family    all   RMSE Personalized vs Generic        4     -0.7033    -2.3871     1.0095  0.2805                2         0.7804        False
+ same_family    all    IoU Personalized vs Generic        4      1.2808    -2.1027     4.7813  0.3190                2         0.6594        False
+ same_family    all     L2   Personalized vs Other        4     -1.6684    -4.0078     0.7280  0.1126                4         0.6647        False
+ same_family    all    IoU   Personalized vs Other        4      1.6769    -2.9231     6.4949  0.3359                2         0.4822        False
+
+Wrote C:\Users\palet\OneDrive\Documents\GitHub\Task-Style_Thesis\ProMP\eval_out\primary_user_level_summary.csv

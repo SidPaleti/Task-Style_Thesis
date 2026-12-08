@@ -1,0 +1,6 @@
+Null check | style_source=same_family | permutations=1000 | rows=110
+Consistency with personalization_same_family.csv (110 matched rows): max |dL2 generic| = 5.68e-14, max |dL2 personalized| = 8.53e-14  (OK)
+
+[all] rows=110: observed -0.685% | null mean +0.089% (sd 0.071, 95% -0.050% to +0.232%) | observed is -10.97 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010
+[digit] rows=40: observed -0.452% | null mean +0.260% (sd 0.118, 95% +0.043% to +0.495%) | observed is -6.05 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010
+[letter] rows=70: observed -0.810% | null mean -0.008% (sd 0.088, 95% -0.166% to +0.166%) | observed is -9.11 null-SD from null mean | permutation p one-sided (better than null) = 0.0010, two-sided = 0.0010
